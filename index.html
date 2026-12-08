@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brasil em Foco</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<style>
+  body{font-family:Arial,sans-serif;margin:0;background:#f4f6f8;color:#111}
+  header{background:#0a7d3b;color:#fff;padding:16px}
+  header h1{margin:0;font-size:24px}
+  header p{margin:4px 0 0;font-size:14px}
+  main{padding:16px;max-width:480px;margin:auto}
+  .card{background:#fff;border-radius:10px;padding:16px;margin-bottom:16px;box-shadow:0 1px 3px #0002}
+  input{width:100%;box-sizing:border-box;padding:12px;margin:6px 0;border:1px solid #bbb;border-radius:8px;font-size:16px}
+  button{width:100%;padding:12px;margin:6px 0;border:0;border-radius:8px;font-size:16px;background:#0a7d3b;color:#fff}
+  button.sec{background:#555}
+  #msg{font-weight:bold}
+</style>
+</head>
+<body>
+<header>
+  <h1>Brasil em Foco</h1>
+  <p>O Brasil acontece. Aqui você entende.</p>
+</header>
+<main>
+  <div class="card">
+    <strong>Status da conexão:</strong>
+    <p id="status">Testando...</p>
+  </div>
+
+  <div class="card" id="boxLogin">
+    <h2>Entrar ou criar conta</h2>
+    <input id="nome" placeholder="Seu nome (só para criar conta)">
+    <input id="email" type="email" placeholder="E-mail">
+    <input id="senha" type="password" placeholder="Senha (mínimo 6 caracteres)">
+    <button onclick="entrar()">Entrar</button>
+    <button class="sec" onclick="cadastrar()">Criar conta</button>
+  </div>
+
+  <div class="card" id="boxUser" style="display:none">
+    <h2>Você está logado</h2>
+    <p id="perfil"></p>
+    <button class="sec" onclick="sair()">Sair</button>
+  </div>
+
+  <p id="msg"></p>
+</main>
+
+<script>
+  const SUPABASE_URL = "https://dnwdzradverxrbxfltek.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_99Vgd_6CRqjNmwUHVvVcaw_1XYJiYIl";
+  const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  function msg(t){ document.getElementById("msg").textContent = t; }
+
+  async function testar(){
+    const el = document.getElementById("status");
+    try{
+      const r = await sb.from("categories").select("*").limit(1);
+      el.textContent = r.error ? "Erro: " + r.error.message : "Conectado ao banco de dados.";
+    }catch(e){ el.textContent = "Falha: " + e.message; }
+  }
+
+  async function cadastrar(){
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("senha").value;
+    const nome = document.getElementById("nome").value.trim();
+    const r = await sb.auth.signUp({email, password, options:{data:{display_name:nome}}});
+    if(r.error){ msg("Erro: " + r.error.message); return; }
+    msg("Conta criada. Verifique seu e-mail para confirmar, se pedido.");
+  }
+
+  async function entrar(){
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("senha").value;
+    const r = await sb.auth.signInWithPassword({email, password});
+    if(r.error){ msg("Erro: " + r.error.message); return; }
+    msg("Login feito.");
+    mostrar();
+  }
+
+  async function sair(){
+    await sb.auth.signOut();
+    msg("Você saiu.");
+    mostrar();
+  }
+
+  async function mostrar(){
+    const {data} = await sb.auth.getUser();
+    const u = data && data.user;
+    document.getElementById("boxLogin").style.display = u ? "none" : "block";
+    document.getElementById("boxUser").style.display = u ? "block" : "none";
+    if(u){
+      const p = await sb.from("profiles").select("display_name").eq("id", u.id).maybeSingle();
+      document.getElementById("perfil").textContent =
+        "Olá, " + (p.data ? p.data.display_name : "usuário") + " (" + u.email + ")";
+    }
+  }
+
+  testar();
+  mostrar();
+</script>
+</body>
+</html>
