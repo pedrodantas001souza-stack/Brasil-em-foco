@@ -1,15 +1,9 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
+<!DOCTYPE html><html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#09243a">
-
-<title>Brasil em Foco</title>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-
-<style>
+<title>Brasil em Foco</title><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><style>
 :root {
   --navy:#09243a;
   --green:#159765;
@@ -20,474 +14,109 @@
   --muted:#718291;
   --line:#e3eaf0;
 }
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif;line-height:1.5}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+header{background:var(--navy);color:white;padding:15px;position:sticky;top:0;z-index:10;box-shadow:0 3px 15px #0002}
+.header-content{max-width:1200px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(140deg,#159765 55%,#f1c64b 55%);color:var(--navy);font-size:23px;font-weight:bold}
+.brand h1{font-size:19px;margin:0}
+.brand p{font-size:11px;color:#c4d4df;margin:0}
+.header-actions{display:flex;gap:8px}
+.btn{border:0;border-radius:10px;padding:10px 15px;background:var(--green);color:white;font-weight:bold}
+.btn-secondary{background:#52606b}
+.container{max-width:1200px;margin:22px auto;padding:0 15px;display:grid;grid-template-columns:210px minmax(0,1fr) 260px;gap:18px}
+.card{background:white;border:1px solid var(--line);border-radius:16px;padding:17px;margin-bottom:15px;box-shadow:0 5px 20px #102d4008}
+.sidebar{height:max-content;position:sticky;top:85px}
+.nav-item{width:100%;padding:11px;border:0;border-radius:10px;background:transparent;text-align:left;color:var(--text);font-weight:bold;margin-bottom:3px}
+.nav-item:hover,.nav-item.active{background:#e8f5ee;color:#08764b}
+.nav-title{font-size:11px;color:var(--muted);font-weight:bold;padding:12px 10px 5px}
+.hero{background:linear-gradient(120deg,#09243a,#0d6348);color:white;padding:25px;border-radius:17px;margin-bottom:15px}
+.hero h2{font-size:26px;line-height:1.2;margin:0 0 10px}
+.hero p{color:#d3e6df;margin:0}
+.hero span{display:inline-block;margin-top:15px;padding:6px 10px;border:1px solid #ffffff55;border-radius:20px;font-size:12px}
+.search{display:flex;gap:8px;margin-bottom:20px}
+.search input{flex:1;min-width:0;padding:12px;border:1px solid var(--line);border-radius:10px;outline:none}
+.section-title{display:flex;justify-content:space-between;align-items:center;margin:20px 2px 12px}
+.section-title h2{font-size:19px;margin:0}
+.muted{color:var(--muted);font-size:12px}
+.filters{display:flex;gap:7px;overflow:auto;margin-bottom:14px}
+.filter{white-space:nowrap;padding:8px 13px;border:1px solid var(--line);border-radius:25px;background:white;color:var(--muted)}
+.filter.active{background:#e8f5ee;color:#08764b;border-color:#cce9d9}
+.news-card{background:white;border:1px solid var(--line);border-radius:15px;padding:18px;margin-bottom:13px;transition:.2s}
+.news-card:hover{transform:translateY(-2px);box-shadow:0 8px 22px #00000010}
+.news-category{color:var(--green);font-size:11px;font-weight:bold;text-transform:uppercase}
+.news-card h3{font-size:19px;margin:8px 0;line-height:1.3}
+.news-card p{color:#647481;font-size:14px;margin:7px 0}
+.news-meta{color:var(--muted);font-size:11px;margin-top:12px}
+.read-more{border:0;background:none;color:var(--green);font-weight:bold;padding:8px 0 0}
+.empty{text-align:center;padding:35px 15px}
+.empty-icon{font-size:35px}
+.right-column{display:flex;flex-direction:column;gap:14px}
+.widget h3{margin:0 0 10px}
+.widget p{color:var(--muted);font-size:13px}
+.brasa{background:var(--navy);color:white}
+.brasa p{color:#d0e0e9}
+.gold{background:var(--gold);color:var(--navy)}
+.modal-bg{display:none;position:fixed;inset:0;z-index:30;background:#0009;padding:15px;overflow:auto}
+.modal{max-width:520px;margin:35px auto;background:white;padding:22px;border-radius:18px;color:var(--text)}
+.modal h2{margin-top:0}
+.modal input,.modal textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:9px;margin:7px 0 13px}
+.modal textarea{min-height:100px;resize:vertical}
+.modal button{margin:5px 0}
+.modal .btn{width:100%}
+.close{background:#e9edf0;color:var(--text)}
+.password-rules{font-size:12px;color:var(--muted);margin-bottom:12px}
+.password-rules span{display:block}
+.password-rules .valid{color:var(--green)}
+#message{text-align:center;font-weight:bold;margin:12px 0}
+.mobile-nav{display:none}
+footer{max-width:1200px;margin:30px auto;padding:20px;text-align:center;color:var(--muted);font-size:12px}
 
-* {
-  box-sizing:border-box;
+/* PERFIL */
+.profile-cover{height:105px;background:linear-gradient(120deg,#09243a,#159765);border-radius:14px;margin-bottom:-48px}
+.profile-head{text-align:center;padding:0 10px 15px}
+.avatar{width:105px;height:105px;border-radius:50%;border:5px solid white;background:#e8f1ed;object-fit:cover;display:block;margin:0 auto 10px}
+.avatar-placeholder{display:grid;place-items:center;font-size:42px;color:#159765}
+.profile-name{font-size:23px;font-weight:bold;margin:4px 0}
+.profile-username{color:var(--green);font-size:14px;margin:0}
+.profile-bio{font-size:14px;color:#52606b;white-space:pre-wrap;margin:12px auto;max-width:390px}
+.profile-date{font-size:12px;color:var(--muted)}
+.profile-badge{display:inline-block;background:#fff6d8;color:#806000;padding:5px 10px;border-radius:20px;font-size:11px;margin-top:10px}
+.profile-divider{border:0;border-top:1px solid var(--line);margin:15px 0}
+.profile-section{text-align:left}
+.profile-section h3{font-size:15px}
+.profile-empty{background:#f5f8fa;border-radius:10px;padding:15px;text-align:center;color:var(--muted);font-size:13px}
+.avatar-preview{width:90px;height:90px;border-radius:50%;object-fit:cover;display:block;margin:8px auto 15px;background:#edf2f4}
+.form-label{display:block;font-size:13px;font-weight:bold;margin-top:8px}
+.profile-actions{display:flex;gap:8px}
+.profile-actions button{flex:1}
+.hidden{display:none!important}
+
+@media(max-width:900px){
+.container{grid-template-columns:180px minmax(0,1fr)}
+.right-column{display:none}
 }
-
-body {
-  margin:0;
-  background:var(--bg);
-  color:var(--text);
-  font-family:Arial,sans-serif;
-  line-height:1.5;
+@media(max-width:650px){
+header{padding:12px}
+.brand h1{font-size:16px}
+.brand p{display:none}
+.header-actions .btn{padding:9px;font-size:12px}
+.container{display:block;margin:13px auto;padding:0 11px 75px}
+.sidebar{display:none}
+.hero{padding:20px}
+.hero h2{font-size:23px}
+.mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid var(--line);justify-content:space-around;padding:9px 3px;padding-bottom:calc(9px + env(safe-area-inset-bottom));z-index:15}
+.mobile-nav button{background:none;border:0;color:var(--muted);font-size:10px;display:grid;gap:3px;justify-items:center}
+.mobile-nav b{font-size:19px}
+.right-column{display:flex;margin-top:15px}
+.modal{margin:15px auto}
 }
-
-button,input {
-  font:inherit;
-}
-
-button {
-  cursor:pointer;
-}
-
-header {
-  background:var(--navy);
-  color:white;
-  padding:15px;
-  position:sticky;
-  top:0;
-  z-index:10;
-  box-shadow:0 3px 15px #0002;
-}
-
-.header-content {
-  max-width:1200px;
-  margin:auto;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px;
-}
-
-.brand {
-  display:flex;
-  align-items:center;
-  gap:10px;
-}
-
-.logo {
-  width:40px;
-  height:40px;
-  border-radius:12px;
-  display:grid;
-  place-items:center;
-  background:linear-gradient(140deg,#159765 55%,#f1c64b 55%);
-  color:var(--navy);
-  font-size:23px;
-  font-weight:bold;
-}
-
-.brand h1 {
-  font-size:19px;
-  margin:0;
-}
-
-.brand p {
-  font-size:11px;
-  color:#c4d4df;
-  margin:0;
-}
-
-.header-actions {
-  display:flex;
-  gap:8px;
-}
-
-.btn {
-  border:0;
-  border-radius:10px;
-  padding:10px 15px;
-  background:var(--green);
-  color:white;
-  font-weight:bold;
-}
-
-.btn-secondary {
-  background:#52606b;
-}
-
-.container {
-  max-width:1200px;
-  margin:22px auto;
-  padding:0 15px;
-  display:grid;
-  grid-template-columns:210px minmax(0,1fr) 260px;
-  gap:18px;
-}
-
-.card {
-  background:white;
-  border:1px solid var(--line);
-  border-radius:16px;
-  padding:17px;
-  margin-bottom:15px;
-  box-shadow:0 5px 20px #102d4008;
-}
-
-.sidebar {
-  height:max-content;
-  position:sticky;
-  top:85px;
-}
-
-.nav-item {
-  width:100%;
-  padding:11px;
-  border:0;
-  border-radius:10px;
-  background:transparent;
-  text-align:left;
-  color:var(--text);
-  font-weight:bold;
-  margin-bottom:3px;
-}
-
-.nav-item:hover,
-.nav-item.active {
-  background:#e8f5ee;
-  color:#08764b;
-}
-
-.nav-title {
-  font-size:11px;
-  color:var(--muted);
-  font-weight:bold;
-  padding:12px 10px 5px;
-}
-
-.hero {
-  background:linear-gradient(120deg,#09243a,#0d6348);
-  color:white;
-  padding:25px;
-  border-radius:17px;
-  margin-bottom:15px;
-}
-
-.hero h2 {
-  font-size:26px;
-  line-height:1.2;
-  margin:0 0 10px;
-}
-
-.hero p {
-  color:#d3e6df;
-  margin:0;
-}
-
-.hero span {
-  display:inline-block;
-  margin-top:15px;
-  padding:6px 10px;
-  border:1px solid #ffffff55;
-  border-radius:20px;
-  font-size:12px;
-}
-
-.search {
-  display:flex;
-  gap:8px;
-  margin-bottom:20px;
-}
-
-.search input {
-  flex:1;
-  min-width:0;
-  padding:12px;
-  border:1px solid var(--line);
-  border-radius:10px;
-  outline:none;
-}
-
-.section-title {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  margin:20px 2px 12px;
-}
-
-.section-title h2 {
-  font-size:19px;
-  margin:0;
-}
-
-.muted {
-  color:var(--muted);
-  font-size:12px;
-}
-
-.filters {
-  display:flex;
-  gap:7px;
-  overflow:auto;
-  margin-bottom:14px;
-}
-
-.filter {
-  white-space:nowrap;
-  padding:8px 13px;
-  border:1px solid var(--line);
-  border-radius:25px;
-  background:white;
-  color:var(--muted);
-}
-
-.filter.active {
-  background:#e8f5ee;
-  color:#08764b;
-  border-color:#cce9d9;
-}
-
-.news-card {
-  background:white;
-  border:1px solid var(--line);
-  border-radius:15px;
-  padding:18px;
-  margin-bottom:13px;
-  transition:.2s;
-}
-
-.news-card:hover {
-  transform:translateY(-2px);
-  box-shadow:0 8px 22px #00000010;
-}
-
-.news-category {
-  color:var(--green);
-  font-size:11px;
-  font-weight:bold;
-  text-transform:uppercase;
-}
-
-.news-card h3 {
-  font-size:19px;
-  margin:8px 0;
-  line-height:1.3;
-}
-
-.news-card p {
-  color:#647481;
-  font-size:14px;
-  margin:7px 0;
-}
-
-.news-meta {
-  color:var(--muted);
-  font-size:11px;
-  margin-top:12px;
-}
-
-.read-more {
-  border:0;
-  background:none;
-  color:var(--green);
-  font-weight:bold;
-  padding:8px 0 0;
-}
-
-.empty {
-  text-align:center;
-  padding:35px 15px;
-}
-
-.empty-icon {
-  font-size:35px;
-}
-
-.right-column {
-  display:flex;
-  flex-direction:column;
-  gap:14px;
-}
-
-.widget h3 {
-  margin:0 0 10px;
-}
-
-.widget p {
-  color:var(--muted);
-  font-size:13px;
-}
-
-.brasa {
-  background:var(--navy);
-  color:white;
-}
-
-.brasa p {
-  color:#d0e0e9;
-}
-
-.gold {
-  background:var(--gold);
-  color:var(--navy);
-}
-
-.modal-bg {
-  display:none;
-  position:fixed;
-  inset:0;
-  z-index:30;
-  background:#0009;
-  padding:15px;
-  overflow:auto;
-}
-
-.modal {
-  max-width:480px;
-  margin:35px auto;
-  background:white;
-  padding:22px;
-  border-radius:18px;
-  color:var(--text);
-}
-
-.modal h2 {
-  margin-top:0;
-}
-
-.modal input {
-  width:100%;
-  padding:12px;
-  border:1px solid var(--line);
-  border-radius:9px;
-  margin:7px 0 13px;
-}
-
-.modal button {
-  width:100%;
-  margin:5px 0;
-}
-
-.close {
-  background:#e9edf0;
-  color:var(--text);
-}
-
-.password-rules {
-  font-size:12px;
-  color:var(--muted);
-  margin-bottom:12px;
-}
-
-.password-rules span {
-  display:block;
-}
-
-.password-rules .valid {
-  color:var(--green);
-}
-
-#message {
-  text-align:center;
-  font-weight:bold;
-  margin:12px 0;
-}
-
-.mobile-nav {
-  display:none;
-}
-
-footer {
-  max-width:1200px;
-  margin:30px auto;
-  padding:20px;
-  text-align:center;
-  color:var(--muted);
-  font-size:12px;
-}
-
-@media(max-width:900px) {
-  .container {
-    grid-template-columns:180px minmax(0,1fr);
-  }
-
-  .right-column {
-    display:none;
-  }
-}
-
-@media(max-width:650px) {
-  header {
-    padding:12px;
-  }
-
-  .brand h1 {
-    font-size:16px;
-  }
-
-  .brand p {
-    display:none;
-  }
-
-  .header-actions .btn {
-    padding:9px;
-    font-size:12px;
-  }
-
-  .container {
-    display:block;
-    margin:13px auto;
-    padding:0 11px 75px;
-  }
-
-  .sidebar {
-    display:none;
-  }
-
-  .hero {
-    padding:20px;
-  }
-
-  .hero h2 {
-    font-size:23px;
-  }
-
-  .mobile-nav {
-    display:flex;
-    position:fixed;
-    bottom:0;
-    left:0;
-    right:0;
-    background:white;
-    border-top:1px solid var(--line);
-    justify-content:space-around;
-    padding:9px 3px;
-    padding-bottom:calc(9px + env(safe-area-inset-bottom));
-    z-index:15;
-  }
-
-  .mobile-nav button {
-    background:none;
-    border:0;
-    color:var(--muted);
-    font-size:10px;
-    display:grid;
-    gap:3px;
-    justify-items:center;
-  }
-
-  .mobile-nav b {
-    font-size:19px;
-  }
-
-  .right-column {
-    display:flex;
-    margin-top:15px;
-  }
-
-  .modal {
-    margin:15px auto;
-  }
-}
-</style>
-</head>
-
-<body>
-
+</style></head><body>
 <header>
   <div class="header-content">
-
     <div class="brand">
       <div class="logo">B</div>
       <div>
@@ -495,34 +124,16 @@ footer {
         <p>O Brasil acontece. Aqui você entende.</p>
       </div>
     </div>
-
     <div class="header-actions">
-      <button class="btn btn-secondary" onclick="abrirPerfil()">
-        Perfil
-      </button>
-
-      <button class="btn" onclick="abrirLogin()">
-        Entrar
-      </button>
+      <button class="btn btn-secondary" onclick="abrirPerfil()">Perfil</button>
+      <button class="btn" id="headerLogin" onclick="abrirLogin()">Entrar</button>
     </div>
-
   </div>
-</header>
-
-<div class="container">
-
+</header><div class="container">
   <aside class="card sidebar">
-
-    <button class="nav-item active" onclick="filtrarCategoria('inicio',this)">
-      🏠 Início
-    </button>
-
-    <button class="nav-item" onclick="filtrarCategoria('alta',this)">
-      🔥 Em Alta
-    </button>
-
+    <button class="nav-item active" onclick="filtrarCategoria('inicio',this)">🏠 Início</button>
+    <button class="nav-item" onclick="filtrarCategoria('alta',this)">🔥 Em Alta</button>
     <div class="nav-title">EDITORIAS</div>
-
     <button class="nav-item" onclick="filtrarCategoria('politica',this)">🏛️ Política</button>
     <button class="nav-item" onclick="filtrarCategoria('economia',this)">💰 Economia</button>
     <button class="nav-item" onclick="filtrarCategoria('brasil',this)">🇧🇷 Brasil</button>
@@ -530,763 +141,739 @@ footer {
     <button class="nav-item" onclick="filtrarCategoria('esportes',this)">⚽ Esportes</button>
     <button class="nav-item" onclick="filtrarCategoria('tecnologia',this)">💻 Tecnologia</button>
     <button class="nav-item" onclick="filtrarCategoria('educacao',this)">📚 Educação</button>
-
     <hr style="border:0;border-top:1px solid var(--line)">
-
     <button class="nav-item" onclick="abrirBrasa()">✦ BRASA</button>
     <button class="nav-item" onclick="abrirPlus()">⭐ Em Foco+</button>
-
-  </aside>
-
-  <main>
-
+  </aside>  <main>
     <section class="hero">
       <h2>O Brasil acontece.<br>Aqui você entende. 🇧🇷</h2>
-
-      <p>
-        Informação com contexto, espaço para conversar
-        e uma inteligência artificial para ajudar você
-        a entender o país.
-      </p>
-
+      <p>Informação com contexto, espaço para conversar e uma inteligência artificial para ajudar você a entender o país.</p>
       <span>● Informação clara. Comunidade aberta.</span>
-    </section>
-
-    <div class="card search">
-      <input
-        id="search"
-        placeholder="Buscar notícias e assuntos..."
-        oninput="renderizarNoticias()"
-      >
-
-      <button class="btn" onclick="renderizarNoticias()">
-        Buscar
-      </button>
-    </div>
-
-    <div class="section-title">
-      <h2 id="feedTitle">Últimas notícias</h2>
-      <span class="muted" id="newsCount"></span>
-    </div>
-
-    <div class="filters">
-      <button class="filter active" onclick="ordenar('recentes',this)">Recentes</button>
-      <button class="filter" onclick="ordenar('antigas',this)">Mais antigas</button>
-    </div>
-
-    <section id="newsFeed">
-
-      <div class="card empty">
-        <div class="empty-icon">📰</div>
-        <h3>Carregando notícias...</h3>
-        <p>Estamos preparando seu feed.</p>
-      </div>
-
-    </section>
-
-    <div id="message"></div>
-
-  </main>
-
-  <aside class="right-column">
-
-    <section class="card widget">
-      <h3>🔥 Em Alta</h3>
-      <p>
-        Os assuntos mais discutidos aparecerão
-        aqui quando tivermos dados reais de interação.
-      </p>
-    </section>
-
-    <section class="card widget brasa">
-      <h3>✦ Conheça a BRASA</h3>
-
-      <p>
-        Sua assistente inteligente para entender
-        notícias, economia, política e acontecimentos brasileiros.
-      </p>
-
-      <button class="btn gold" onclick="abrirBrasa()">
-        Conhecer BRASA
-      </button>
-    </section>
-
-    <section class="card widget">
-      <h3>⭐ Em Foco+</h3>
-
-      <p>
-        Mais personalização e benefícios exclusivos.
-        As notícias essenciais continuarão gratuitas.
-      </p>
-
-      <button class="btn" onclick="abrirPlus()">
-        Conhecer benefícios
-      </button>
-    </section>
-
-    <section class="card widget">
-      <h3>Sobre o Brasil em Foco</h3>
-      <p>
-        Informação, transparência e participação.
-      </p>
-    </section>
-
-  </aside>
-
+    </section><div class="card search">
+  <input id="search" placeholder="Buscar notícias e assuntos..." oninput="renderizarNoticias()">
+  <button class="btn" onclick="renderizarNoticias()">Buscar</button>
 </div>
 
-<nav class="mobile-nav">
+<div class="section-title">
+  <h2 id="feedTitle">Últimas notícias</h2>
+  <span class="muted" id="newsCount"></span>
+</div>
 
-  <button onclick="filtrarCategoria('inicio')">
-    <b>⌂</b>Início
-  </button>
+<div class="filters">
+  <button class="filter active" onclick="ordenar('recentes',this)">Recentes</button>
+  <button class="filter" onclick="ordenar('antigas',this)">Mais antigas</button>
+</div>
 
-  <button onclick="filtrarCategoria('alta')">
-    <b>🔥</b>Em Alta
-  </button>
+<section id="newsFeed">
+  <div class="card empty">
+    <div class="empty-icon">📰</div>
+    <h3>Carregando notícias...</h3>
+    <p>Estamos preparando seu feed.</p>
+  </div>
+</section>
+<div id="message"></div>
 
-  <button onclick="abrirBrasa()">
-    <b>✦</b>BRASA
-  </button>
-
-  <button onclick="abrirPerfil()">
-    <b>♙</b>Perfil
-  </button>
-
-  <button onclick="abrirPlus()">
-    <b>⭐</b>Mais
-  </button>
-
-</nav>
-
-<!-- LOGIN E CADASTRO -->
-
-<div class="modal-bg" id="loginModal">
-
+  </main>  <aside class="right-column">
+    <section class="card widget">
+      <h3>🔥 Em Alta</h3>
+      <p>Os assuntos mais discutidos aparecerão aqui quando tivermos dados reais de interação.</p>
+    </section>
+    <section class="card widget brasa">
+      <h3>✦ Conheça a BRASA</h3>
+      <p>Sua assistente inteligente para entender notícias, economia, política e acontecimentos brasileiros.</p>
+      <button class="btn gold" onclick="abrirBrasa()">Conhecer BRASA</button>
+    </section>
+    <section class="card widget">
+      <h3>⭐ Em Foco+</h3>
+      <p>Mais personalização e benefícios exclusivos. As notícias essenciais continuarão gratuitas.</p>
+      <button class="btn" onclick="abrirPlus()">Conhecer benefícios</button>
+    </section>
+    <section class="card widget">
+      <h3>Sobre o Brasil em Foco</h3>
+      <p>Informação, transparência e participação.</p>
+    </section>
+  </aside>
+</div><nav class="mobile-nav">
+  <button onclick="filtrarCategoria('inicio')"><b>⌂</b>Início</button>
+  <button onclick="filtrarCategoria('alta')"><b>🔥</b>Em Alta</button>
+  <button onclick="abrirBrasa()"><b>✦</b>BRASA</button>
+  <button onclick="abrirPerfil()"><b>♙</b>Perfil</button>
+  <button onclick="abrirPlus()"><b>⭐</b>Mais</button>
+</nav><!-- LOGIN --><div class="modal-bg" id="loginModal">
   <section class="modal">
-
     <h2 id="modalTitle">Entrar no Brasil em Foco</h2>
-
-    <div id="nameField" style="display:none">
+    <div id="nameField" class="hidden">
       <label>Nome</label>
       <input id="nome" placeholder="Seu nome">
     </div>
-
     <label>E-mail</label>
     <input id="email" type="email" placeholder="voce@email.com">
-
     <label>Senha</label>
     <input id="senha" type="password" placeholder="Sua senha">
-
-    <div id="passwordRules" class="password-rules" style="display:none">
+    <div id="passwordRules" class="password-rules hidden">
       <span id="ruleLength">○ Mínimo de 8 caracteres</span>
       <span id="ruleUpper">○ Uma letra maiúscula</span>
       <span id="ruleLower">○ Uma letra minúscula</span>
       <span id="ruleNumber">○ Um número</span>
       <span id="ruleSpecial">○ Um caractere especial</span>
     </div>
-
-    <button class="btn" onclick="autenticar()">
-      Continuar
-    </button>
-
-    <button class="btn btn-secondary" onclick="alternarCadastro()">
-      Criar uma conta
-    </button>
-
-    <button class="btn close" onclick="fecharModais()">
-      Fechar
-    </button>
-
-    <p class="muted">
-      Ao criar uma conta, você poderá participar
-      da comunidade Brasil em Foco.
-    </p>
-
+    <button class="btn" onclick="autenticar()">Continuar</button>
+    <button class="btn btn-secondary" onclick="alternarCadastro()">Criar uma conta</button>
+    <button class="btn close" onclick="fecharModais()">Fechar</button>
+    <p class="muted">Ao criar uma conta, você poderá participar da comunidade Brasil em Foco.</p>
   </section>
+</div><!-- PERFIL PÚBLICO --><div class="modal-bg" id="profileModal">
+  <section class="modal">
+    <div id="profileLoading" class="profile-empty">Carregando perfil...</div><div id="profileContent" class="hidden">
+  <div class="profile-cover"></div>
+  <div class="profile-head">
+    <img id="profileAvatar" class="avatar" alt="Foto de perfil">
+    <div class="profile-name" id="profileName"></div>
+    <p class="profile-username" id="profileUsername"></p>
+    <p class="profile-bio" id="profileBio"></p>
+    <div class="profile-date" id="profileDate"></div>
+    <div id="profileBadge" class="profile-badge">✦ Membro do Brasil em Foco</div>
+  </div>
 
+  <div id="ownerActions" class="profile-actions hidden">
+    <button class="btn" onclick="abrirEdicaoPerfil()">Editar perfil</button>
+    <button class="btn btn-secondary" onclick="abrirConfiguracoes()">Configurações</button>
+  </div>
+
+  <hr class="profile-divider">
+
+  <div class="profile-section">
+    <h3>📰 Notícias publicadas</h3>
+    <div class="profile-empty">As publicações do usuário serão exibidas aqui quando a integração com o histórico de notícias estiver configurada.</div>
+  </div>
+
+  <hr class="profile-divider">
+
+  <div class="profile-section">
+    <h3>💬 Comentários</h3>
+    <div class="profile-empty">Os comentários aparecerão aqui quando o sistema de comentários estiver integrado.</div>
+  </div>
 </div>
 
-<!-- PERFIL -->
-
-<div class="modal-bg" id="profileModal">
-
-  <section class="modal">
-
-    <h2>Meu perfil</h2>
-
-    <p id="profileInfo">Você ainda não entrou.</p>
-
-    <button class="btn" onclick="abrirLogin()">
-      Entrar ou cadastrar
-    </button>
-
-    <button class="btn btn-secondary" onclick="sair()">
-      Sair da conta
-    </button>
-
-    <button class="btn close" onclick="fecharModais()">
-      Fechar
-    </button>
-
-  </section>
-
+<div id="profileNotFound" class="profile-empty hidden">
+  <h3>Perfil não encontrado</h3>
+  <p>Este perfil pode não existir ou ainda não ter sido configurado.</p>
 </div>
 
-<!-- BRASA -->
+<button class="btn close" onclick="fecharModais()">Fechar</button>
 
-<div class="modal-bg" id="brasaModal">
-
+  </section>
+</div><!-- EDITAR PERFIL --><div class="modal-bg" id="editProfileModal">
   <section class="modal">
+    <h2>Editar perfil</h2>
+    <p class="muted">Estas informações aparecem no seu perfil público. Seu e-mail não será exibido.</p><img id="avatarPreview" class="avatar-preview" alt="Prévia da foto">
+<label class="form-label">Foto de perfil</label>
+<input id="avatarFile" type="file" accept="image/png,image/jpeg,image/webp">
+<p class="muted">JPG, PNG ou WebP. Tamanho máximo: 3 MB.</p>
 
+<label class="form-label">Nome de exibição</label>
+<input id="editDisplayName" maxlength="50" placeholder="Como as pessoas verão seu nome">
+
+<label class="form-label">Nome de usuário (@username)</label>
+<input id="editUsername" maxlength="20" placeholder="exemplo123">
+<p class="muted">Use letras minúsculas, números e underline. Sem espaços.</p>
+
+<label class="form-label">Biografia</label>
+<textarea id="editBio" maxlength="160" placeholder="Conte um pouco sobre você..."></textarea>
+
+<button class="btn" id="saveProfileButton" onclick="salvarPerfil()">Salvar alterações</button>
+<button class="btn close" onclick="fecharEdicaoPerfil()">Cancelar</button>
+<p id="editProfileMessage" class="muted"></p>
+
+  </section>
+</div><!-- CONFIGURAÇÕES PRIVADAS --><div class="modal-bg" id="settingsModal">
+  <section class="modal">
+    <h2>Configurações da conta</h2>
+    <p class="muted">Informações privadas da sua conta. Elas não aparecem no perfil público.</p>
+    <label class="form-label">E-mail da conta</label>
+    <input id="privateEmail" type="email" readonly>
+    <p class="muted">Para alterar e-mail ou senha, usaremos os recursos de segurança da sua conta em uma próxima etapa.</p>
+    <button class="btn btn-secondary" onclick="sair()">Sair da conta</button>
+    <button class="btn close" onclick="fecharModais()">Fechar</button>
+  </section>
+</div><!-- BRASA --><div class="modal-bg" id="brasaModal">
+  <section class="modal">
     <h2>✦ BRASA</h2>
-
-    <p>
-      A inteligência artificial do Brasil em Foco.
-    </p>
-
-    <p class="muted">
-      A integração com a inteligência artificial
-      será ativada em uma próxima etapa.
-    </p>
-
-    <button class="btn close" onclick="fecharModais()">
-      Fechar
-    </button>
-
+    <p>A inteligência artificial do Brasil em Foco.</p>
+    <p class="muted">A integração com a inteligência artificial será ativada em uma próxima etapa.</p>
+    <button class="btn close" onclick="fecharModais()">Fechar</button>
   </section>
-
-</div>
-
-<!-- EM FOCO+ -->
-
-<div class="modal-bg" id="plusModal">
-
+</div><!-- EM FOCO+ --><div class="modal-bg" id="plusModal">
   <section class="modal">
-
     <h2>⭐ Em Foco+</h2>
-
-    <p>
-      Mais personalização e benefícios para sua experiência.
-    </p>
-
-    <p class="muted">
-      Os planos e pagamentos ainda serão configurados.
-    </p>
-
-    <button class="btn close" onclick="fecharModais()">
-      Fechar
-    </button>
-
+    <p>Mais personalização e benefícios para sua experiência.</p>
+    <p class="muted">Os planos e pagamentos ainda serão configurados.</p>
+    <button class="btn close" onclick="fecharModais()">Fechar</button>
   </section>
-
-</div>
-
-<script>
-
+</div><script>
 // ===================================
-// CONEXÃO SUPABASE
+// SUPABASE
 // ===================================
+const SUPABASE_URL = "https://dnwdzradverxrbxfltek.supabase.co";
+const SUPABASE_KEY = "sb_publishable_99Vgd_6CRqjNmwUHVvVcaw_1XYJiYIl";
 
-const SUPABASE_URL =
-"https://dnwdzradverxrbxfltek.supabase.co";
-
-const SUPABASE_KEY =
-"sb_publishable_99Vgd_6CRqjNmwUHVvVcaw_1XYJiYIl";
-
-const sb = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
+const sb = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
 // ===================================
 // VARIÁVEIS
 // ===================================
-
 let noticias = [];
 let categorias = [];
 let categoriaAtual = "inicio";
 let ordemAtual = "recentes";
 let modoCadastro = false;
 let usuarioAtual = null;
+let perfilExibido = null;
+let meuPerfil = null;
 
 // ===================================
-// MENSAGENS E MODAIS
+// UTILITÁRIOS E MODAIS
 // ===================================
-
-function mensagem(texto) {
+function mensagem(texto){
   document.getElementById("message").textContent = texto;
 }
 
-function abrirModal(id) {
+function abrirModal(id){
   fecharModais();
   document.getElementById(id).style.display = "block";
 }
 
-function fecharModais() {
-  document.querySelectorAll(".modal-bg").forEach(modal => {
+function fecharModais(){
+  document.querySelectorAll(".modal-bg").forEach(modal=>{
     modal.style.display = "none";
   });
 }
 
-function abrirLogin() {
+function escapar(valor){
+  return String(valor ?? "").replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[c]);
+}
+
+function abrirLogin(){
   alternarModo(false);
   abrirModal("loginModal");
 }
 
-function abrirPerfil() {
-  abrirModal("profileModal");
-}
-
-function abrirBrasa() {
-  abrirModal("brasaModal");
-}
-
-function abrirPlus() {
-  abrirModal("plusModal");
-}
+function abrirBrasa(){abrirModal("brasaModal")}
+function abrirPlus(){abrirModal("plusModal")}
 
 // ===================================
 // AUTENTICAÇÃO
 // ===================================
-
-function alternarModo(cadastro) {
-
+function alternarModo(cadastro){
   modoCadastro = cadastro;
-
   document.getElementById("modalTitle").textContent =
     cadastro ? "Criar conta" : "Entrar no Brasil em Foco";
-
-  document.getElementById("nameField").style.display =
-    cadastro ? "block" : "none";
-
-  document.getElementById("passwordRules").style.display =
-    cadastro ? "block" : "none";
+  document.getElementById("nameField").classList.toggle("hidden",!cadastro);
+  document.getElementById("passwordRules").classList.toggle("hidden",!cadastro);
 }
 
-function alternarCadastro() {
-  alternarModo(!modoCadastro);
-}
+function alternarCadastro(){alternarModo(!modoCadastro)}
 
-function senhaValida(senha) {
-  return senha.length >= 8 &&
+function senhaValida(senha){
+  return senha.length>=8 &&
     /[A-Z]/.test(senha) &&
     /[a-z]/.test(senha) &&
     /[0-9]/.test(senha) &&
     /[^A-Za-z0-9]/.test(senha);
 }
 
-document.getElementById("senha").addEventListener("input", function() {
-
-  const senha = this.value;
-
-  const regras = {
-    ruleLength: senha.length >= 8,
-    ruleUpper: /[A-Z]/.test(senha),
-    ruleLower: /[a-z]/.test(senha),
-    ruleNumber: /[0-9]/.test(senha),
-    ruleSpecial: /[^A-Za-z0-9]/.test(senha)
+document.getElementById("senha").addEventListener("input",function(){
+  const senha=this.value;
+  const regras={
+    ruleLength:senha.length>=8,
+    ruleUpper:/[A-Z]/.test(senha),
+    ruleLower:/[a-z]/.test(senha),
+    ruleNumber:/[0-9]/.test(senha),
+    ruleSpecial:/[^A-Za-z0-9]/.test(senha)
   };
-
-  Object.entries(regras).forEach(([id, valido]) => {
-    const el = document.getElementById(id);
-
-    el.classList.toggle("valid", valido);
-
-    const texto = el.textContent.substring(2);
-
-    el.textContent = (valido ? "✓ " : "○ ") + texto;
+  Object.entries(regras).forEach(([id,valido])=>{
+    const el=document.getElementById(id);
+    const texto=el.textContent.substring(2);
+    el.classList.toggle("valid",valido);
+    el.textContent=(valido?"✓ ":"○ ")+texto;
   });
-
 });
 
-async function autenticar() {
+async function autenticar(){
+  const email=document.getElementById("email").value.trim();
+  const password=document.getElementById("senha").value;
 
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("senha").value;
-
-  if (!email || !password) {
+  if(!email||!password){
     alert("Preencha seu e-mail e sua senha.");
     return;
   }
 
-  if (modoCadastro) {
-
-    const nome = document.getElementById("nome").value.trim();
-
-    if (!nome) {
-      alert("Informe seu nome.");
-      return;
-    }
-
-    if (!senhaValida(password)) {
+  if(modoCadastro){
+    const nome=document.getElementById("nome").value.trim();
+    if(!nome){alert("Informe seu nome.");return}
+    if(!senhaValida(password)){
       alert("Sua senha precisa cumprir todos os requisitos.");
       return;
     }
 
-    const {data,error} = await sb.auth.signUp({
-      email,
-      password,
-      options: {
-        data: {
-          display_name: nome
-        }
-      }
+    const {error}=await sb.auth.signUp({
+      email,password,
+      options:{data:{display_name:nome}}
     });
 
-    if (error) {
-      alert("Erro: " + error.message);
-      return;
-    }
-
+    if(error){alert("Erro: "+error.message);return}
     alert("Cadastro realizado! Verifique seu e-mail para confirmar a conta.");
-
     fecharModais();
-
-  } else {
-
-    const {data,error} = await sb.auth.signInWithPassword({
-      email,
-      password
-    });
-
-    if (error) {
-      alert("Erro: " + error.message);
-      return;
-    }
-
+  }else{
+    const {error}=await sb.auth.signInWithPassword({email,password});
+    if(error){alert("Erro: "+error.message);return}
     fecharModais();
-
     await atualizarUsuario();
-
     alert("Login realizado com sucesso!");
-
   }
-
 }
 
-async function sair() {
-
-  const {error} = await sb.auth.signOut();
-
-  if (error) {
-    alert(error.message);
-    return;
-  }
-
-  usuarioAtual = null;
-
+async function sair(){
+  const {error}=await sb.auth.signOut();
+  if(error){alert(error.message);return}
+  usuarioAtual=null;
+  meuPerfil=null;
   await atualizarUsuario();
-
   fecharModais();
-
   alert("Você saiu da sua conta.");
-
 }
 
-async function atualizarUsuario() {
+async function atualizarUsuario(){
+  const {data,error}=await sb.auth.getUser();
+  if(error){console.error(error);return}
 
-  const {data,error} = await sb.auth.getUser();
+  usuarioAtual=data.user;
+  const botao=document.getElementById("headerLogin");
 
-  if (error) {
-    console.error(error);
-    return;
+  if(usuarioAtual){
+    botao.textContent="Minha conta";
+    botao.onclick=abrirPerfil;
+    await carregarMeuPerfil();
+  }else{
+    botao.textContent="Entrar";
+    botao.onclick=abrirLogin;
+    meuPerfil=null;
   }
+}
 
-  usuarioAtual = data.user;
+// ===================================
+// PERFIL PÚBLICO
+// ===================================
+function nomeInicial(nome){
+  return (nome||"B").trim().charAt(0).toUpperCase()||"B";
+}
 
-  const profile = document.getElementById("profileInfo");
+function urlAvatar(url){
+  return url || "";
+}
 
-  if (!usuarioAtual) {
-    profile.textContent = "Você ainda não entrou.";
-    return;
-  }
+async function carregarMeuPerfil(){
+  if(!usuarioAtual)return;
 
-  const {data:p,error:profileError} = await sb
-    .from("profiles")
-    .select("display_name")
+  const {data,error}=await sb
+    .from("public_profiles")
+    .select("id,username,display_name,avatar_url,bio,created_at")
     .eq("id",usuarioAtual.id)
     .maybeSingle();
 
-  if (profileError) {
-    console.error("Erro ao carregar perfil:",profileError);
+  if(error){
+    console.error("Erro ao carregar seu perfil:",error);
+    return;
   }
 
-  profile.textContent =
-    "Olá, " +
-    (p?.display_name || usuarioAtual.user_metadata?.display_name || "usuário") +
-    " (" + usuarioAtual.email + ")";
+  meuPerfil=data;
+}
 
+async function abrirPerfil(){
+  abrirModal("profileModal");
+  document.getElementById("profileLoading").classList.remove("hidden");
+  document.getElementById("profileContent").classList.add("hidden");
+  document.getElementById("profileNotFound").classList.add("hidden");
+
+  await atualizarUsuario();
+
+  const params=new URLSearchParams(window.location.search);
+  const usernameURL=params.get("perfil");
+
+  let perfil=null;
+
+  if(usernameURL){
+    const {data,error}=await sb
+      .from("public_profiles")
+      .select("id,username,display_name,avatar_url,bio,created_at")
+      .eq("username",usernameURL.toLowerCase())
+      .maybeSingle();
+
+    if(error)console.error("Erro ao buscar perfil:",error);
+    perfil=data;
+  }else if(usuarioAtual){
+    perfil=meuPerfil;
+  }
+
+  document.getElementById("profileLoading").classList.add("hidden");
+
+  if(!perfil){
+    document.getElementById("profileNotFound").classList.remove("hidden");
+    return;
+  }
+
+  perfilExibido=perfil;
+  mostrarPerfil(perfil);
+}
+
+function mostrarPerfil(perfil){
+  document.getElementById("profileContent").classList.remove("hidden");
+  document.getElementById("profileNotFound").classList.add("hidden");
+
+  const foto=document.getElementById("profileAvatar");
+  if(perfil.avatar_url){
+    foto.src=perfil.avatar_url;
+    foto.style.display="block";
+    foto.alt="Foto de "+(perfil.display_name||"usuário");
+  }else{
+    foto.removeAttribute("src");
+    foto.style.display="block";
+    foto.alt="Sem foto de perfil";
+    foto.style.background="#e8f1ed";
+  }
+
+  document.getElementById("profileName").textContent=
+    perfil.display_name||"Usuário do Brasil em Foco";
+
+  document.getElementById("profileUsername").textContent=
+    perfil.username?"@"+perfil.username:"@username não definido";
+
+  document.getElementById("profileBio").textContent=
+    perfil.bio||"Este usuário ainda não escreveu uma biografia.";
+
+  const data=perfil.created_at
+    ?new Date(perfil.created_at).toLocaleDateString("pt-BR")
+    :"";
+
+  document.getElementById("profileDate").textContent=
+    data?"Membro desde "+data:"Membro do Brasil em Foco";
+
+  const dono=usuarioAtual&&usuarioAtual.id===perfil.id;
+  document.getElementById("ownerActions").classList.toggle("hidden",!dono);
+}
+
+function abrirEdicaoPerfil(){
+  if(!usuarioAtual){abrirLogin();return}
+  if(!meuPerfil){
+    alert("Não encontramos seu registro de perfil. Verifique se sua conta possui uma linha na tabela profiles.");
+    return;
+  }
+
+  document.getElementById("editDisplayName").value=meuPerfil.display_name||"";
+  document.getElementById("editUsername").value=meuPerfil.username||"";
+  document.getElementById("editBio").value=meuPerfil.bio||"";
+  document.getElementById("avatarFile").value="";
+  document.getElementById("editProfileMessage").textContent="";
+
+  const preview=document.getElementById("avatarPreview");
+  preview.src=meuPerfil.avatar_url||"";
+  abrirModal("editProfileModal");
+}
+
+function fecharEdicaoPerfil(){
+  fecharModais();
+  abrirModal("profileModal");
+}
+
+document.getElementById("avatarFile").addEventListener("change",function(){
+  const arquivo=this.files[0];
+  if(!arquivo)return;
+
+  if(!["image/jpeg","image/png","image/webp"].includes(arquivo.type)){
+    alert("Escolha uma imagem JPG, PNG ou WebP.");
+    this.value="";
+    return;
+  }
+  if(arquivo.size>3*1024*1024){
+    alert("A imagem precisa ter no máximo 3 MB.");
+    this.value="";
+    return;
+  }
+
+  document.getElementById("avatarPreview").src=URL.createObjectURL(arquivo);
+});
+
+async function enviarAvatar(arquivo){
+  const extensao=arquivo.name.split(".").pop().toLowerCase();
+  const nomeArquivo=usuarioAtual.id+"/"+Date.now()+"."+extensao;
+
+  const {error:uploadError}=await sb.storage
+    .from("avatars")
+    .upload(nomeArquivo,arquivo,{
+      cacheControl:"3600",
+      upsert:false,
+      contentType:arquivo.type
+    });
+
+  if(uploadError)throw uploadError;
+
+  const {data}=sb.storage.from("avatars").getPublicUrl(nomeArquivo);
+  return data.publicUrl;
+}
+
+async function salvarPerfil(){
+  if(!usuarioAtual){alert("Entre na sua conta primeiro.");return}
+
+  const displayName=document.getElementById("editDisplayName").value.trim();
+  const username=document.getElementById("editUsername").value.trim().toLowerCase();
+  const bio=document.getElementById("editBio").value.trim();
+  const arquivo=document.getElementById("avatarFile").files[0];
+  const aviso=document.getElementById("editProfileMessage");
+  const botao=document.getElementById("saveProfileButton");
+
+  if(!displayName){
+    aviso.textContent="Informe seu nome de exibição.";
+    return;
+  }
+
+  if(!/^[a-z0-9_]{3,20}$/.test(username)){
+    aviso.textContent="O username precisa ter de 3 a 20 caracteres: letras minúsculas, números ou underline.";
+    return;
+  }
+
+  if(bio.length>160){
+    aviso.textContent="A biografia pode ter no máximo 160 caracteres.";
+    return;
+  }
+
+  botao.disabled=true;
+  botao.textContent="Salvando...";
+  aviso.textContent="";
+
+  try{
+    let avatarUrl=meuPerfil?.avatar_url||null;
+
+    if(arquivo){
+      avatarUrl=await enviarAvatar(arquivo);
+    }
+
+    const atualizacao={
+      display_name:displayName,
+      username,
+      bio,
+      avatar_url:avatarUrl
+    };
+
+    const {error}=await sb
+      .from("profiles")
+      .update(atualizacao)
+      .eq("id",usuarioAtual.id);
+
+    if(error)throw error;
+
+    await carregarMeuPerfil();
+
+    if(!meuPerfil){
+      throw new Error("Não foi possível confirmar seu perfil. Confira se existe uma linha sua na tabela profiles.");
+    }
+
+    perfilExibido=meuPerfil;
+    mostrarPerfil(meuPerfil);
+    abrirModal("profileModal");
+    alert("Perfil atualizado com sucesso!");
+
+  }catch(error){
+    console.error(error);
+    let texto=error.message||"Erro desconhecido.";
+
+    if(texto.toLowerCase().includes("duplicate")||
+       texto.toLowerCase().includes("unique")){
+      texto="Esse @username já está sendo usado por outra pessoa. Escolha outro.";
+    }
+
+    aviso.textContent="Não foi possível salvar: "+texto;
+  }finally{
+    botao.disabled=false;
+    botao.textContent="Salvar alterações";
+  }
+}
+
+function abrirConfiguracoes(){
+  if(!usuarioAtual)return;
+  document.getElementById("privateEmail").value=usuarioAtual.email||"";
+  abrirModal("settingsModal");
 }
 
 // ===================================
 // CATEGORIAS
 // ===================================
-
-async function carregarCategorias() {
-
-  const {data,error} = await sb
+async function carregarCategorias(){
+  const {data,error}=await sb
     .from("categories")
     .select("id,name,slug")
     .order("name");
 
-  if (error) {
-    console.error("Erro nas categorias:",error);
-    return;
-  }
-
-  categorias = data || [];
-
+  if(error){console.error("Erro nas categorias:",error);return}
+  categorias=data||[];
 }
 
 // ===================================
 // NOTÍCIAS
 // ===================================
+async function carregarNoticias(){
+  const feed=document.getElementById("newsFeed");
+  feed.innerHTML='<div class="card empty"><div class="empty-icon">⏳</div><h3>Carregando notícias...</h3></div>';
 
-async function carregarNoticias() {
-
-  const feed = document.getElementById("newsFeed");
-
-  feed.innerHTML = `
-    <div class="card empty">
-      <div class="empty-icon">⏳</div>
-      <h3>Carregando notícias...</h3>
-    </div>
-  `;
-
-  const {data,error} = await sb
+  const {data,error}=await sb
     .from("news")
     .select("id,title,slug,excerpt,content,status,published_at,created_at,category_id")
     .eq("status","published")
     .order("published_at",{ascending:false});
 
-  if (error) {
-
+  if(error){
     console.error("Erro ao carregar notícias:",error);
-
-    feed.innerHTML = `
+    feed.innerHTML=`
       <div class="card empty">
         <div class="empty-icon">⚠️</div>
         <h3>Não foi possível carregar as notícias.</h3>
         <p>Verifique a conexão e as permissões do banco de dados.</p>
         <button class="btn" onclick="carregarNoticias()">Tentar novamente</button>
-      </div>
-    `;
-
+      </div>`;
     return;
-
   }
 
-  noticias = data || [];
-
+  noticias=data||[];
   renderizarNoticias();
-
 }
 
-function renderizarNoticias() {
+function renderizarNoticias(){
+  const feed=document.getElementById("newsFeed");
+  const busca=document.getElementById("search").value.toLowerCase().trim();
+  let lista=[...noticias];
 
-  const feed = document.getElementById("newsFeed");
-
-  const busca = document
-    .getElementById("search")
-    .value
-    .toLowerCase()
-    .trim();
-
-  let lista = [...noticias];
-
-  if (categoriaAtual !== "inicio" && categoriaAtual !== "alta") {
-
-    const categoria = categorias.find(c =>
-      c.slug.toLowerCase() === categoriaAtual
-    );
-
-    if (categoria) {
-      lista = lista.filter(n => n.category_id === categoria.id);
-    } else {
-      lista = [];
-    }
-
+  if(categoriaAtual!=="inicio"&&categoriaAtual!=="alta"){
+    const categoria=categorias.find(c=>c.slug.toLowerCase()===categoriaAtual);
+    lista=categoria?lista.filter(n=>n.category_id===categoria.id):[];
   }
 
-  if (busca) {
-    lista = lista.filter(n =>
-      (n.title || "").toLowerCase().includes(busca) ||
-      (n.excerpt || "").toLowerCase().includes(busca) ||
-      (n.content || "").toLowerCase().includes(busca)
+  if(busca){
+    lista=lista.filter(n=>
+      (n.title||"").toLowerCase().includes(busca)||
+      (n.excerpt||"").toLowerCase().includes(busca)||
+      (n.content||"").toLowerCase().includes(busca)
     );
   }
 
-  lista.sort((a,b) => {
-
-    const da = new Date(a.published_at || a.created_at);
-    const db = new Date(b.published_at || b.created_at);
-
-    return ordemAtual === "recentes" ? db-da : da-db;
-
+  lista.sort((a,b)=>{
+    const da=new Date(a.published_at||a.created_at);
+    const db=new Date(b.published_at||b.created_at);
+    return ordemAtual==="recentes"?db-da:da-db;
   });
 
-  document.getElementById("newsCount").textContent =
-    lista.length + " notícia(s)";
+  document.getElementById("newsCount").textContent=lista.length+" notícia(s)";
 
-  if (!lista.length) {
-
-    feed.innerHTML = `
+  if(!lista.length){
+    feed.innerHTML=`
       <div class="card empty">
         <div class="empty-icon">📰</div>
         <h3>Nenhuma notícia encontrada.</h3>
         <p>Novas publicações aparecerão aqui quando estiverem disponíveis.</p>
-      </div>
-    `;
-
+      </div>`;
     return;
-
   }
 
-  feed.innerHTML = lista.map(n => {
-
-    const categoria = categorias.find(c => c.id === n.category_id);
-
-    const data = n.published_at
-      ? new Date(n.published_at).toLocaleDateString("pt-BR")
-      : "";
+  feed.innerHTML=lista.map(n=>{
+    const categoria=categorias.find(c=>c.id===n.category_id);
+    const data=n.published_at?new Date(n.published_at).toLocaleDateString("pt-BR"):"";
 
     return `
       <article class="news-card">
-
-        <span class="news-category">
-          ${escapar(categoria?.name || "Brasil em Foco")}
-        </span>
-
+        <span class="news-category">${escapar(categoria?.name||"Brasil em Foco")}</span>
         <h3>${escapar(n.title)}</h3>
-
-        <p>${escapar(n.excerpt || "")}</p>
-
-        <div class="news-meta">
-          ${data ? "Publicado em " + data : ""}
-        </div>
-
-        <button class="read-more"
-          onclick="abrirNoticia('${escapar(n.id)}')">
-          Ler notícia →
-        </button>
-
-      </article>
-    `;
-
+        <p>${escapar(n.excerpt||"")}</p>
+        <div class="news-meta">${data?"Publicado em "+data:""}</div>
+        <button class="read-more" onclick="abrirNoticia('${escapar(n.id)}')">Ler notícia →</button>
+      </article>`;
   }).join("");
-
 }
 
-function escapar(valor) {
-  return String(valor ?? "").replace(/[&<>"']/g, c => ({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#39;"
-  })[c]);
-}
+function abrirNoticia(id){
+  const noticia=noticias.find(n=>String(n.id)===String(id));
+  if(!noticia)return;
 
-function abrirNoticia(id) {
-
-  const noticia = noticias.find(n => String(n.id) === String(id));
-
-  if (!noticia) return;
-
-  const conteudo = `
+  const conteudo=`
     <div class="modal-bg" id="articleModal" style="display:block">
       <section class="modal">
         <span class="news-category">BRASIL EM FOCO</span>
         <h2>${escapar(noticia.title)}</h2>
-        <p>${escapar(noticia.excerpt || "")}</p>
+        <p>${escapar(noticia.excerpt||"")}</p>
         <hr>
-        <p style="white-space:pre-wrap">${escapar(noticia.content || "")}</p>
+        <p style="white-space:pre-wrap">${escapar(noticia.content||"")}</p>
         <button class="btn close" onclick="fecharArtigo()">Fechar</button>
       </section>
-    </div>
-  `;
+    </div>`;
 
-  const antigo = document.getElementById("articleModal");
-
-  if (antigo) antigo.remove();
-
+  document.getElementById("articleModal")?.remove();
   document.body.insertAdjacentHTML("beforeend",conteudo);
-
 }
 
-function fecharArtigo() {
+function fecharArtigo(){
   document.getElementById("articleModal")?.remove();
 }
 
 // ===================================
 // NAVEGAÇÃO
 // ===================================
+function filtrarCategoria(categoria,botao){
+  categoriaAtual=categoria;
 
-function filtrarCategoria(categoria,botao) {
-
-  categoriaAtual = categoria;
-
-  const nomes = {
-    inicio:"Últimas notícias",
-    alta:"Em Alta",
-    politica:"Política",
-    economia:"Economia",
-    brasil:"Brasil",
-    entretenimento:"Entretenimento",
-    esportes:"Esportes",
-    tecnologia:"Tecnologia",
-    educacao:"Educação"
+  const nomes={
+    inicio:"Últimas notícias",alta:"Em Alta",politica:"Política",
+    economia:"Economia",brasil:"Brasil",entretenimento:"Entretenimento",
+    esportes:"Esportes",tecnologia:"Tecnologia",educacao:"Educação"
   };
 
-  document.getElementById("feedTitle").textContent =
-    nomes[categoria] || "Notícias";
+  document.getElementById("feedTitle").textContent=nomes[categoria]||"Notícias";
 
-  document.querySelectorAll(".nav-item").forEach(el => {
-    el.classList.remove("active");
-  });
-
-  if (botao) botao.classList.add("active");
+  document.querySelectorAll(".nav-item").forEach(el=>el.classList.remove("active"));
+  if(botao)botao.classList.add("active");
 
   renderizarNoticias();
-
 }
 
-function ordenar(tipo,botao) {
-
-  ordemAtual = tipo;
-
-  document.querySelectorAll(".filter").forEach(el => {
-    el.classList.remove("active");
-  });
-
+function ordenar(tipo,botao){
+  ordemAtual=tipo;
+  document.querySelectorAll(".filter").forEach(el=>el.classList.remove("active"));
   botao.classList.add("active");
-
   renderizarNoticias();
+}
 
+// ===================================
+// LINK DE PERFIL PÚBLICO
+// ===================================
+async function verificarLinkPerfil(){
+  const params=new URLSearchParams(window.location.search);
+  if(params.has("perfil")){
+    await abrirPerfil();
+  }
 }
 
 // ===================================
 // INICIALIZAÇÃO
 // ===================================
-
-async function iniciar() {
-
+async function iniciar(){
   await carregarCategorias();
-
   await atualizarUsuario();
-
   await carregarNoticias();
-
+  await verificarLinkPerfil();
 }
 
-sb.auth.onAuthStateChange(() => {
-  setTimeout(() => atualizarUsuario(),0);
+sb.auth.onAuthStateChange(()=>{
+  setTimeout(()=>atualizarUsuario(),0);
 });
 
 iniciar();
-
-</script>
-
-</body>
-  </html>
+</script></body>
+                                                                                                         </html>
