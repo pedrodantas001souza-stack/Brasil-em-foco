@@ -722,25 +722,34 @@ async function carregarCategorias(){
 // ===================================
 // NOTÍCIAS
 // ===================================
+// ===================================
+// NOTÍCIAS IMPORTADAS
+// ===================================
+
 async function carregarNoticias(){
   const feed=document.getElementById("newsFeed");
-  feed.innerHTML='<div class="card empty"><div class="empty-icon">⏳</div><h3>Carregando notícias...</h3></div>';
+
+  feed.innerHTML=`
+    <div class="card empty">
+      <h3>⏳ Carregando notícias...</h3>
+    </div>`;
 
   const {data,error}=await sb
-    .from("news")
-    .select("id,title,slug,excerpt,content,status,published_at,created_at,category_id")
+    .from("imported_news")
+    .select("*")
     .eq("status","published")
     .order("published_at",{ascending:false});
 
   if(error){
     console.error("Erro ao carregar notícias:",error);
+
     feed.innerHTML=`
       <div class="card empty">
-        <div class="empty-icon">⚠️</div>
-        <h3>Não foi possível carregar as notícias.</h3>
-        <p>Verifique a conexão e as permissões do banco de dados.</p>
+        <h3>⚠️ Erro ao carregar notícias</h3>
+        <p>${escapar(error.message)}</p>
         <button class="btn" onclick="carregarNoticias()">Tentar novamente</button>
       </div>`;
+
     return;
   }
 
@@ -749,6 +758,120 @@ async function carregarNoticias(){
 }
 
 function renderizarNoticias(){
+  const feed=document.getElementById("newsFeed");
+  const busca=document.getElementById("search").value.toLowerCase().trim();
+
+  let lista=[...noticias];
+
+  if(categoriaAtual!=="inicio"&&categoriaAtual!=="alta"){
+    lista=lista.filter(n=>
+      (n.category||"").toLowerCase()===categoriaAtual
+    );
+  }
+
+  if(busca){
+    lista=lista.filter(n=>
+      (n.title||"").toLowerCase().includes(busca)||
+      (n.description||"").toLowerCase().includes(busca)
+    );
+  }
+
+  lista.sort((a,b)=>{
+    const da=new Date(a.published_at||0);
+    const db=new Date(b.published_at||0);
+
+    return ordemAtual==="recentes"?db-da:da-db;
+  });
+
+  document.getElementById("newsCount").textContent=
+    lista.length+" notícia(s)";
+
+  if(!lista.length){
+    feed.innerHTML=`
+      <div class="card empty">
+        <div class="empty-icon">📰</div>
+        <h3>Nenhuma notícia encontrada.</h3>
+        <p>As notícias importadas aparecerão aqui.</p>
+      </div>`;
+    return;
+  }
+
+  feed.innerHTML=lista.map(n=>`
+    <article class="news-card">
+
+      ${n.image_url?`
+        <img src="${escapar(n.image_url)}"
+        alt=""
+        style="width:100%;max-height:240px;object-fit:cover;border-radius:10px;margin-bottom:12px">
+      `:""}
+
+      <span class="news-category">
+        ${escapar(n.category||"Brasil")}
+      </span>
+
+      <h3>${escapar(n.title)}</h3>
+
+      <p>${escapar(n.description||"Leia a notícia completa.")}</p>
+
+      <div class="news-meta">
+        ${escapar(n.source_name||"Brasil em Foco")}
+        ${n.published_at?" • "+new Date(n.published_at).toLocaleDateString("pt-BR"):""}
+      </div>
+
+      <button class="read-more"
+        onclick="abrirNoticia('${escapar(n.id)}')">
+        Ler notícia →
+      </button>
+
+    </article>
+  `).join("");
+}
+
+function abrirNoticia(id){
+  const noticia=noticias.find(n=>String(n.id)===String(id));
+
+  if(!noticia)return;
+
+  const conteudo=`
+    <div class="modal-bg" id="articleModal" style="display:block">
+      <section class="modal">
+
+        <span class="news-category">
+          ${escapar(noticia.source_name||"Brasil em Foco")}
+        </span>
+
+        <h2>${escapar(noticia.title)}</h2>
+
+        ${noticia.image_url?`
+          <img src="${escapar(noticia.image_url)}"
+          style="width:100%;border-radius:12px">
+        `:""}
+
+        <p>${escapar(noticia.description||"")}</p>
+
+        <a href="${escapar(noticia.original_url||"#")}"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn"
+          style="display:block;text-align:center;text-decoration:none">
+          Ler notícia completa na fonte →
+        </a>
+
+        <button class="btn close" onclick="fecharArtigo()">
+          Fechar
+        </button>
+
+      </section>
+    </div>`;
+
+  document.getElementById("articleModal")?.remove();
+
+  document.body.insertAdjacentHTML("beforeend",conteudo);
+}
+
+function fecharArtigo(){
+  document.getElementById("articleModal")?.remove();
+}{
   const feed=document.getElementById("newsFeed");
   const busca=document.getElementById("search").value.toLowerCase().trim();
   let lista=[...noticias];
